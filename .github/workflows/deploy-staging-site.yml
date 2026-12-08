@@ -52,7 +52,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir site
-          rsync -a --exclude='.git' --exclude='.github' --exclude='tests' --exclude='supabase' --exclude='scripts' --exclude='node_modules' --exclude='CNAME' src/ site/
+          tar -C src --exclude='./.git' --exclude='./.github' --exclude='./tests' --exclude='./supabase' --exclude='./scripts' --exclude='./node_modules' --exclude='./CNAME' -cf - . | tar -C site -xf -
           test -f site/index.html
           test -f site/critical-care-universe/auth/config.js
           test ! -e site/.git
